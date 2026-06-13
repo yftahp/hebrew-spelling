@@ -1,0 +1,240 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f5f0ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.app {
+  text-align: center;
+}
+
+.app h1 {
+  font-size: 2rem;
+  color: #4a1fa8;
+  margin-bottom: 2rem;
+  direction: rtl;
+}
+
+.game-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.word-area {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  direction: rtl;
+}
+
+.letter-slots {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+}
+
+.letter-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 2.5rem;
+}
+
+.letter {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #4a1fa8;
+  height: 2.5rem;
+  line-height: 2.5rem;
+}
+
+.underline {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: #4a1fa8;
+  border-radius: 2px;
+  margin-top: 4px;
+}
+
+.sound-button {
+  font-size: 2rem;
+  background: #4a1fa8;
+  border: none;
+  border-radius: 50%;
+  width: 3.5rem;
+  height: 3.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s, background 0.1s;
+  flex-shrink: 0;
+}
+
+.sound-button:hover {
+  background: #6a35d8;
+  transform: scale(1.08);
+}
+
+.sound-button:active {
+  transform: scale(0.96);
+}
+
+.timer {
+  font-size: 1.4rem;
+  font-weight: 700;
+  transition: color 0.4s;
+}
+
+.score-board {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  direction: rtl;
+  background: white;
+  border: 2px solid #c5b8e8;
+  border-radius: 12px;
+  padding: 0.5rem 1.2rem;
+}
+
+.score-display {
+  font-size: 1.1rem;
+  color: #4a1fa8;
+  font-weight: 600;
+}
+
+.score-value {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.score-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.score-btn {
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  border: 1.5px solid;
+  font-size: 0.85rem;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.1s;
+}
+
+.score-btn:hover { opacity: 0.8; }
+
+.save-btn  { background: #e8f5e8; color: #1a6e1a; border-color: #82cc82; }
+.load-btn  { background: #e8eef5; color: #1a3a6e; border-color: #82a8cc; }
+.reset-btn { background: #fde0e0; color: #8a1a1a; border-color: #e88080; }
+
+.difficulty-tabs {
+  display: flex;
+  gap: 0.5rem;
+  direction: rtl;
+}
+
+.diff-tab {
+  padding: 0.4rem 1.1rem;
+  border-radius: 20px;
+  border: 2px solid transparent;
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.1s, transform 0.1s;
+  opacity: 0.45;
+}
+
+.diff-tab.active { opacity: 1; transform: scale(1.06); }
+
+.diff-tab--easy   { background: #d4f5d4; color: #1a6e1a; border-color: #82cc82; }
+.diff-tab--medium { background: #fff3cc; color: #7a5500; border-color: #f0c040; }
+.diff-tab--hard   { background: #fde0e0; color: #8a1a1a; border-color: #e88080; }
+
+.result {
+  font-size: 1.6rem;
+  font-weight: bold;
+  direction: rtl;
+  min-height: 2rem;
+}
+
+.hebrew-keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.keyboard-row {
+  display: flex;
+  gap: 0.3rem;
+  flex-direction: row;
+}
+
+.key-button {
+  width: 2.6rem;
+  height: 2.8rem;
+  font-size: 1.2rem;
+  font-family: inherit;
+  border: 1.5px solid #c5b8e8;
+  border-radius: 6px;
+  background: white;
+  color: #4a1fa8;
+  cursor: pointer;
+  transition: background 0.1s, transform 0.08s;
+  user-select: none;
+}
+
+.key-button:hover {
+  background: #ede8fb;
+  transform: translateY(-1px);
+}
+
+.key-button:active {
+  background: #4a1fa8;
+  color: white;
+  transform: translateY(0);
+}
+
+.key-delete {
+  background: #f5e8e8;
+  border-color: #e8b8b8;
+  color: #a82020;
+  width: 3.2rem;
+}
+
+.letter-slot.correct .letter { color: #1a8a3a; }
+.letter-slot.correct .underline { background: #1a8a3a; }
+.letter-slot.wrong .letter { color: #cc2222; }
+.letter-slot.wrong .underline { background: #cc2222; }
+
+.next-button {
+  padding: 0.6rem 1.4rem;
+  font-size: 1rem;
+  background: white;
+  border: 2px solid #4a1fa8;
+  color: #4a1fa8;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+}
+
+.next-button:hover {
+  background: #4a1fa8;
+  color: white;
+}
