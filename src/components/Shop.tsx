@@ -26,6 +26,7 @@ export default function Shop({ score, owns, isEquipped, onBuy, onEquip }: ShopPr
 
   return (
     <div className="shop">
+      <div className="shop-balance">💰 יתרה: <span className="shop-balance-value">{score.toLocaleString()}</span> נקודות</div>
       <div className="shop-tabs">
         {(Object.keys(CATEGORY_LABELS) as SlotCategory[]).map((cat) => (
           <button
