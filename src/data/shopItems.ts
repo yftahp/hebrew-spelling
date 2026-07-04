@@ -20,7 +20,7 @@ export interface ShopItem {
 export const SLOT_LABELS: Record<Slot, string> = {
   shirt:     "חולצה",
   head:      "ראש",
-  outerwear: "חפיסה",
+  outerwear: "עליונית",
   pants:     "מכנסיים",
   accessory: "אביזרים",
   vehicle:   "רכב",
